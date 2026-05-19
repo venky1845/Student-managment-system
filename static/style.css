@@ -1,0 +1,215 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+/* ── HEADER ── */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    background: #2563eb;
+    padding: 24px;
+    border-radius: 12px;
+    color: white;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+}
+
+header p {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+/* ── STATS ── */
+.stats {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.card {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    height: 90px;
+
+}
+
+.card:nth-child(2) {
+    border-left-color: #16a34a;
+}
+
+.card h3 {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card p {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.card:nth-child(2) p {
+    color: #16a34a;
+}
+
+/* ── SEARCH ── */
+.top-bar input {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+    outline: none;
+    background: white;
+    box-sizing: border-box;
+}
+
+.top-bar input:focus {
+    border-color: #2563eb;
+}
+
+/* ── GRID ── */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+}
+
+/* ── PANELS ── */
+.form-section,
+.table-section {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.form-section h2,
+.table-section h2 {
+    font-size: 1.1rem;
+    color: #2563eb;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+/* ── FORM ── */
+form input {
+    width: 100%;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    border-radius: 7px;
+    border: 1px solid #ccc;
+    font-size: 0.9rem;
+    outline: none;
+    box-sizing: border-box;
+    background: #f9fafb;
+}
+
+form input:focus {
+    border-color: #2563eb;
+    background: white;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #1d4ed8;
+}
+
+/* ── TABLE ── */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th {
+    padding: 12px 14px;
+    text-align: left;
+    background: #f1f5f9;
+    color: #555;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 0.9rem;
+}
+
+tbody tr:hover {
+    background: #f8faff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ── TABLE BUTTONS ── */
+td button {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+td button:first-child {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+td button:first-child:hover {
+    background: #bfdbfe;
+}
+
+td button:last-child {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+td button:last-child:hover {
+    background: #fecaca;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .stats { flex-direction: column; }
+}
