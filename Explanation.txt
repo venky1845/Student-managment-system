@@ -1,0 +1,32 @@
+1) How do your three layers connect? 
+I created a MySQL database to store student records permanently.The frontend was built using HTML,
+CSS,and JavaScript,while the backend was developed using Pythonand Flask.
+The frontend cannot connect directly to the database,so Flask acts as the middle layer between them.
+The frontend sends HTTP requests using fetch() to the Flask backend.The backend receives the request,
+validates the data,executes SQL queries using mysql - connector - python,
+and performs CRUD operations on the MySQL database.
+After the database processes the query,the backend converts the result into JSON format
+and sends it back to the frontend.Finally, JavaScript updates the UI dynamically without refreshing the page.
+
+
+2)What was the hardest part and how did you solve it?
+The hardest part of this project was understanding Flask because I was not fully familiar with it initially.To learn it,
+I watched a YouTube tutorial and implemented the project step by step alongside the video.After spending time practicing
+and understanding the concepts,I learned how Flask works technically
+and how it acts as a middle layer between the frontend and the database.Flask receives requests
+from the frontend,processes the logic,interacts with the MySQL database,and sends responses back to the frontend.
+Understanding the request - response flowand connecting all three layers was the most challenging part of the project,
+and it took me around two hours to fully understand the workflow.
+What I understand is:
+  Flask acts as middle layer ✅
+  Flask helps create web application/backend ✅
+  Flask handles request-response flow ✅
+  Flask connects frontend and database ✅
+
+
+
+3)What would you do differently if you had more time?
+If I had more time, I would improve the UI design and add more advanced features such as pagination,authentication,
+course - wise charts,and better form validations.I would also improve the backend structure by separating routes,
+database logic,and validation into different files to make the project more scalable
+and maintainable.

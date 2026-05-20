@@ -1,6 +1,6 @@
 # Student Management System
 
-Flask + MySQL REST API with a vanilla-JS frontend.
+Flask + MySQL REST API with a JS frontend.
 
 ---
 
@@ -29,13 +29,14 @@ CREATE DATABASE IF NOT EXISTS student_management;
 
 USE student_management;
 
-CREATE TABLE IF NOT EXISTS students (
-    id        INT AUTO_INCREMENT PRIMARY KEY,
-    full_name VARCHAR(100) NOT NULL,
-    email     VARCHAR(100) NOT NULL,
-    phone     VARCHAR(20)  NOT NULL,
-    course    VARCHAR(100) NOT NULL
-);
+CREATE TABLE students (
+            id          INT AUTO_INCREMENT PRIMARY KEY,
+            full_name   VARCHAR(100)  NOT NULL,
+            email       VARCHAR(100)  NOT NULL UNIQUE,
+            phone       VARCHAR(15)   NOT NULL,
+            course      VARCHAR(50)   NOT NULL,
+            enrolled_on DATE          NOT NULL DEFAULT (CURRENT_DATE)
+       );
 ```
 
 ---
@@ -84,23 +85,23 @@ Open `http://127.0.0.1:5000` in your browser to use the dashboard.
 
 ## API Endpoints
 
-| Method | URL | Description |
-|--------|-----|-------------|
-| GET | `/api/students` | List all students |
-| POST | `/api/students` | Add a new student |
-| GET | `/api/students/<id>` | Get one student |
-| PUT | `/api/students/<id>` | Update a student |
-| DELETE | `/api/students/<id>` | Delete a student |
-| GET | `/api/students/search?q=` | Search by name or course |
+| Method | URL                       | Description              |
+| ------ | ------------------------- | ------------------------ |
+| GET    | `/api/students`           | List all students        |
+| POST   | `/api/students`           | Add a new student        |
+| GET    | `/api/students/<id>`      | Get one student          |
+| PUT    | `/api/students/<id>`      | Update a student         |
+| DELETE | `/api/students/<id>`      | Delete a student         |
+| GET    | `/api/students/search?q=` | Search by name or course |
 
 ### POST / PUT request body
 
 ```json
 {
   "full_name": "Alice Kumar",
-  "email":     "alice@example.com",
-  "phone":     "9876543210",
-  "course":    "Computer Science"
+  "email": "alice@example.com",
+  "phone": "9876543210",
+  "course": "Computer Science"
 }
 ```
 
