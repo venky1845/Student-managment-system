@@ -208,7 +208,16 @@ td button:last-child:hover {
     background: #fecaca;
 }
 
-/* ── RESPONSIVE ── */
+.download-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #16a34a;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
 @media (max-width: 768px) {
     .main-grid { grid-template-columns: 1fr; }
     .stats { flex-direction: column; }

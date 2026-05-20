@@ -18,6 +18,8 @@ cursor=db.cursor(dictionary=True);
 def get_students():
     cursor.execute("SELECT * FROM students")
     students = cursor.fetchall()
+    for student in students:
+        student["enrolled_on"] = str(student["enrolled_on"]).split(" ")[0]
     return jsonify(students)
 
 @app.route('/api/students', methods=['POST'])
@@ -71,6 +73,20 @@ def search_student():
     result = cursor.fetchall()
 
     return jsonify(result)
+
+@app.route('/export')
+def export_csv():
+    cursor.execute("SELECT * FROM students")
+    students = cursor.fetchall()
+
+    from flask import Response
+
+    def generate():
+        yield "id,full_name,email,phone,course,enrolled_on\n"
+        for row in students:
+            yield f"{row['id']},{row['full_name']},{row['email']},{row['phone']},{row['course']},{row['enrolled_on']}\n"
+
+    return Response(generate(), mimetype='text/csv')
 
 
 @app.route('/')

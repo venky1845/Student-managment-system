@@ -3,13 +3,16 @@ const API = "/api/students";
 let editingId = null;
 
 async function loadStudents() {
-    let response = await fetch(API);
-    let students = await response.json();
+    try {
+        let response = await fetch(API);
+        let students = await response.json();
 
-    renderStudents(students);
-    updateStats(students);
+        renderStudents(students);
+        updateStats(students);
+    } catch (error) {
+        console.log("Error loading students", error);
+    }
 }
-
 function renderStudents(students) {
     let table = document.getElementById("studentTable");
     table.innerHTML = "";
@@ -21,6 +24,7 @@ function renderStudents(students) {
                 <td>${student.email}</td>
                 <td>${student.phone}</td>
                 <td>${student.course}</td>
+                <td>${student.enrolled_on}</td>
                 <td>
                     <button onclick="editStudent(${student.id},
                     '${student.full_name}',
@@ -105,6 +109,7 @@ document.getElementById("search").addEventListener("keyup", async function() {
     let students = await response.json();
 
     renderStudents(students);
+    updateStats(students);
 });
 
 loadStudents();
